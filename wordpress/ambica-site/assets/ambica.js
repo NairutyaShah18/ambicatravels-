@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const digits = s => (s || "").replace(/\D/g, "");
   const S = window.SITE || {};
+  const pageStart = Date.now(); /* sent with each request; the backend ignores sends within 2.5 s of page load (bots) */
 
   /* ---- ad and analytics events (only fire if tags are configured) ---- */
   /* Events go to the dataLayer, so whoever runs Google Tag Manager can turn them into Google Ads / Meta conversions. */
@@ -16,7 +17,8 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a[href]");
     if (!a) return;
-    if (a.id === "sendlink") {
+    if (a.classList.contains("qb-wa")) track("whatsapp_click", { method: "quick_booking", route: S.route || "" });
+    else if (a.id === "sendlink") {
       if ($("#bookForm") && $("#bookForm").dataset.saved) track("whatsapp_click", { method: "booking_form", route: S.route || "" });
       else track("generate_lead", { method: "whatsapp_form", route: S.route || "" });
     }
@@ -65,12 +67,22 @@
     } catch (e) { return ""; }
   };
 
+  /* POST a request to the booking backend (saved in wp-admin + emailed). Returns {ok,id} or {error} or null. */
+  const sendLead = async body => {
+    try {
+      const r = await fetch(S.api || "/wp-json/ambica/v1/booking", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, page: location.origin + location.pathname, source: adSource() }) });
+      const j = await r.json().catch(() => null);
+      return r.ok && j && j.ok ? j : (j && j.error ? { error: j.error } : null);
+    } catch (err) { return null; }
+  };
+  const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+
   /* ---- booking form: saves the request (emailed to us), then offers WhatsApp for a faster reply ---- */
   const form = $("#bookForm");
   const mobile10 = s => { let d = digits(s); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); else if (d.length === 11 && d.startsWith("0")) d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
   if (form) {
-    const started = Date.now();
-    const dateIn = $("#f-date"), today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const dateIn = $("#f-date"), today = todayISO();
     if (dateIn) dateIn.min = today;
     let busy = false;
     /* after a request is sent, the button unlocks again only if a detail is changed (avoids double leads) */
@@ -95,14 +107,9 @@
       pre.textContent = text;
 
       busy = true; btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
-      let saved = null;
-      try {
-        const body = { t: started, page: location.origin + location.pathname, source: adSource() };
-        ["name", "mobile", "from", "to", "date", "time", "trip", "cab", "msg", "website"].forEach(k => body[k] = v(k));
-        const r = await fetch(S.api || "/wp-json/ambica/v1/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-        saved = await r.json().catch(() => null);
-        if (!r.ok || !saved || !saved.ok) saved = saved && saved.error ? { error: saved.error } : null;
-      } catch (err) { saved = null; }
+      const body = { t: pageStart };
+      ["name", "mobile", "from", "to", "date", "time", "trip", "cab", "msg", "website"].forEach(k => body[k] = v(k));
+      const saved = await sendLead(body);
       busy = false; btn.disabled = false; btn.textContent = label;
 
       box.classList.add("show"); link.style.display = "";
@@ -120,6 +127,66 @@
       link.focus({ preventScroll: true });
     });
   }
+
+
+  /* ---- Quick booking popup: opens from the floating button, any link to #quick-booking, or by itself once ---- */
+  const qb = $("#qb"), qf = $("#qbForm");
+  if (qb && qf && typeof qb.showModal === "function") {
+    const SEEN = "amb_qb_seen", qbBtn = qf.querySelector('button[type="submit"]');
+    let qbBusy = false;
+    const seenRecently = () => { try { return Date.now() - (+localStorage.getItem(SEEN) || 0) < 7 * 864e5; } catch (e) { return false; } };
+    const markSeen = () => { try { localStorage.setItem(SEEN, Date.now()); } catch (e) {} };
+    const openQB = how => {
+      if (qb.open) return;
+      if ($("#f-to") && $("#f-to").value && !$("#qb-to").value) $("#qb-to").value = $("#f-to").value;
+      $("#qb-date").min = todayISO();
+      qb.showModal(); markSeen();
+      track("quick_booking_open", { how, route: S.route || "" });
+      if (how !== "auto") $("#qb-name").focus();
+    };
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-qb-open]")) { e.preventDefault(); openQB("button"); return; }
+      const a = e.target.closest('a[href$="#quick-booking"]');
+      if (a) { e.preventDefault(); openQB("link"); }
+      if (e.target.closest("[data-qb-close]")) qb.close();
+    });
+    qb.addEventListener("click", e => { if (e.target === qb) qb.close(); }); /* click on the dark backdrop */
+    if (location.hash === "#quick-booking") openQB("link");
+    /* auto-open once per visitor every 7 days, not while they are filling in the main form */
+    if (S.popup > 0 && !seenRecently()) setTimeout(() => {
+      const busy = document.activeElement && document.activeElement.closest("form, input, textarea, select");
+      if (!busy && !document.querySelector("dialog[open]") && !$("#sendbox.show")) openQB("auto");
+    }, S.popup * 1000);
+
+    qf.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (qbBusy) return;
+      const v = id => $("#qb-" + id).value.trim(), msg = qf.querySelector(".qb-msg"), box = qf.querySelector(".sendbox"), wa = qf.querySelector(".qb-wa");
+      const fail = (t, el) => { box.classList.add("show"); msg.textContent = t; wa.style.display = "none"; if (el) el.focus(); };
+      if (!v("name")) return fail("Please add your name.", $("#qb-name"));
+      if (!mobile10(v("mobile"))) return fail("Please add a valid 10-digit mobile number.", $("#qb-mobile"));
+      if (v("date") && v("date") < todayISO()) return fail("The travel date is in the past.", $("#qb-date"));
+      const text = ["Quick booking for " + (S.name || ""), "Name: " + v("name"), "Mobile: " + v("mobile"),
+        "Trip: " + (v("from") || S.city) + " to " + (v("to") || "(to be decided)"), "Car: " + v("cab")].concat(v("date") ? ["Date: " + v("date")] : []).join("\n");
+      wa.href = "https://wa.me/" + S.wa + "?text=" + encodeURIComponent(text);
+      qbBusy = true; qbBtn.disabled = true; qbBtn.textContent = "Sending…";
+      const body = { t: pageStart, form: "quick" };
+      ["name", "mobile", "from", "to", "date", "cab", "website"].forEach(k => body[k] = v(k));
+      const saved = await sendLead(body);
+      qbBusy = false; box.classList.add("show"); wa.style.display = "";
+      if (saved && saved.ok) {
+        qb.classList.add("done");
+        msg.textContent = "Thank you, " + v("name") + ". We'll call you shortly with your fare.";
+        qbBtn.textContent = "Request sent";
+        if (saved.id) track("generate_lead", { method: "quick_booking", lead_id: String(saved.id), route: S.route || "", car: v("cab") });
+        qf.addEventListener("input", () => { qbBtn.disabled = false; qbBtn.textContent = "Get my fare"; }, { once: true });
+      } else {
+        qbBtn.disabled = false; qbBtn.textContent = "Get my fare";
+        msg.textContent = (saved && saved.error ? saved.error + " " : "We couldn't send your request just now. ") + "Please send it on WhatsApp instead.";
+        track("booking_form_prepared", { route: S.route || "", form: "quick" });
+      }
+    });
+  } else if (qb) { const b = $("[data-qb-open]"); if (b) b.addEventListener("click", () => { location.href = "/#book"; }); }
 
   /* ---- rails, header, drawer ---- */
   $$("[data-rail]").forEach(b => b.addEventListener("click", () => {

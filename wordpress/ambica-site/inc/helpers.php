@@ -13,6 +13,7 @@ function amb_defaults() {
 		'hours_title'   => 'Open all day, every day',
 		'hours_text'    => 'Early-morning airport drop or a late-night return, tell us the time and a car will be there.',
 		'trips'         => "One way\nRound trip\nAirport transfer\nLocal (hourly)\nWedding / event",
+		'popup_delay'   => '25',
 		'cars'          => "Sedan | 4 passengers | Dzire, Etios and similar\nSUV | 6 passengers | Ertiga and similar\nInnova Crysta | 6 to 7 passengers | The long-distance favourite\nTempo Traveller | 12 to 17 passengers | One vehicle for the whole group",
 	];
 }

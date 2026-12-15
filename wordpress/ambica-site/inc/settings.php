@@ -26,6 +26,7 @@ function amb_settings_fields() {
 		'hours_title' => [ 'Booking hours heading', 'text' ],
 		'hours_text'  => [ 'Booking hours text', 'textarea' ],
 		'trips'       => [ 'Trip types (one per line)', 'textarea', 'Choices in the booking form.' ],
+		'popup_delay' => [ 'Quick booking popup: open by itself after (seconds)', 'text', 'Opens once per visitor every 7 days. Use 0 to open it only when the Quick booking button is pressed.' ],
 		'cars'        => [ 'Cars (one per line)', 'textarea', 'Format: Name | seats | note. Used in the booking form, route cards and route pages. Each route page has a fare box per car.' ],
 	];
 }

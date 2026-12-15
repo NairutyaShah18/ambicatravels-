@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 
 const AMB_LEAD_FIELDS = [
+	'form'   => 'Form',
 	'mobile' => 'Mobile',
 	'from'   => 'Pickup',
 	'to'     => 'Drop',
@@ -100,6 +101,7 @@ function amb_save_booking( WP_REST_Request $req ) {
 	}
 
 	$data = [
+		'form'   => 'quick' === ( $p['form'] ?? '' ) ? 'Quick booking popup' : 'Booking form',
 		'mobile' => $mobile,
 		'from'   => $get( 'from', 80 ),
 		'to'     => $get( 'to', 80 ),
@@ -148,7 +150,7 @@ function amb_email_booking( $id, $name, $route, $data ) {
 	$lines[] = 'Call: tel:+91' . $data['mobile'];
 	$lines[] = 'WhatsApp: https://wa.me/91' . $data['mobile'];
 	$lines[] = 'All requests: ' . admin_url( 'edit.php?post_type=amb_lead' );
-	$subject = 'New booking: ' . $name . ', ' . $route . ( $data['date'] ? ' on ' . $data['date'] : '' );
+	$subject = ( 'Booking form' === $data['form'] ? 'New booking: ' : 'Quick booking: ' ) . $name . ', ' . $route . ( $data['date'] ? ' on ' . $data['date'] : '' );
 	return wp_mail( $to, $subject, implode( "\n", $lines ) );
 }
 
@@ -169,7 +171,7 @@ add_action( 'manage_amb_lead_posts_custom_column', function ( $col, $id ) {
 			echo esc_html( trim( $m( 'cab' ) . ' · ' . $m( 'trip' ), ' ·' ) );
 			break;
 		case 'source':
-			echo esc_html( $m( 'source' ) ?: 'Website' );
+			echo esc_html( trim( ( $m( 'source' ) ?: 'Website' ) . ( 'Quick booking popup' === $m( 'form' ) ? ' · popup' : '' ) ) );
 			break;
 		case 'emailed':
 			echo 'failed' === $m( 'emailed' ) ? '<span style="color:#b32d2e">Not sent</span>' : 'Sent';
