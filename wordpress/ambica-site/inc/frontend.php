@@ -21,6 +21,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'city'  => amb_s( 'city' ),
 		'wa'    => amb_digits( amb_s( 'whatsapp' ) ),
 		'route' => $route ? amb_s( 'city' ) . ' to ' . $route['to'] : '',
+		'api'   => esc_url_raw( rest_url( 'ambica/v1/booking' ) ),
 	] ) . ';', 'before' );
 
 	// Nothing on this site uses the block editor's front-end styles.

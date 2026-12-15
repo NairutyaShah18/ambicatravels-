@@ -92,7 +92,7 @@ add_shortcode( 'ambica_booking', function () {
 		<div class="card-form">
 			<form id="bookForm" novalidate>
 				<div class="f"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" required autocomplete="name"></div>
-				<div class="f"><label for="f-mobile">Mobile number</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" placeholder="10-digit mobile" required autocomplete="tel"></div>
+				<div class="f"><label for="f-mobile">Mobile number</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" placeholder="10-digit mobile" required autocomplete="tel" maxlength="16"></div>
 				<div class="f"><label for="f-from">Pickup</label><input id="f-from" name="from" value="<?php echo esc_attr( $s['city'] ); ?>"></div>
 				<div class="f"><label for="f-to">Drop</label><input id="f-to" name="to" placeholder="Where to?" value="<?php echo esc_attr( $route['to'] ?? '' ); ?>"></div>
 				<div class="f"><label for="f-date">Travel date</label><input id="f-date" name="date" type="date"></div>
@@ -100,13 +100,14 @@ add_shortcode( 'ambica_booking', function () {
 				<div class="f"><label for="f-trip">Trip type</label><select id="f-trip" name="trip"><?php foreach ( amb_lines( 'trips' ) as $t ) : ?><option><?php echo esc_html( $t ); ?></option><?php endforeach; ?></select></div>
 				<div class="f"><label for="f-cab">Car</label><select id="f-cab" name="cab"><?php foreach ( amb_cars() as $c ) : ?><option><?php echo esc_html( $c['name'] ); ?></option><?php endforeach; ?></select></div>
 				<div class="f full"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" placeholder="Passengers, luggage, stops on the way"></textarea></div>
-				<div class="f full"><button class="btn block" type="submit">Prepare my booking request</button></div>
+				<div class="f hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+				<div class="f full"><button class="btn block" type="submit">Send booking request</button></div>
 				<div class="sendbox" id="sendbox" role="status">
 					<p id="sendmsg"></p>
 					<pre id="sendpre"></pre>
 					<a class="btn wa" id="sendlink" href="<?php echo esc_url( $l['wa'] ); ?>" target="_blank" rel="noopener"><?php echo amb_icon( 'i-wa' ); // phpcs:ignore ?>Send on WhatsApp</a>
 				</div>
-				<p class="form-note">Nothing is sent until you press Send in WhatsApp.</p>
+				<p class="form-note">We'll call or WhatsApp you on this number to confirm the fare. We don't share it with anyone.</p>
 			</form>
 		</div>
 	</div>

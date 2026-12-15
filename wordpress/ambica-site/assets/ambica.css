@@ -113,6 +113,7 @@ body.amb :focus-visible{outline:3px solid var(--amb-marigold);outline-offset:3px
 /* ---------- forms ---------- */
 .amb .f{display:flex;flex-direction:column;gap:7px}
 .amb .f.full{grid-column:1/-1}
+.amb .f.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .amb .quick label,.amb #bookForm label{font:500 13px/1.2 var(--amb-body);color:var(--amb-ink)}
 .amb .quick input,.amb .quick select,.amb #bookForm input,.amb #bookForm select,.amb #bookForm textarea{font:400 15px/1.3 var(--amb-body);color:var(--amb-text);background:#FBFAF9;border:1px solid var(--amb-line);border-radius:var(--amb-r-sm);padding:13px 14px;width:100%;transition:border-color .2s,box-shadow .2s;min-height:0}
 .amb #bookForm textarea{min-height:104px;resize:vertical}

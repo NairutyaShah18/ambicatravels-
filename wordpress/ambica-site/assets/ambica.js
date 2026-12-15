@@ -16,7 +16,10 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a[href]");
     if (!a) return;
-    if (a.id === "sendlink") track("generate_lead", { method: "whatsapp_form", route: S.route || "" });
+    if (a.id === "sendlink") {
+      if ($("#bookForm") && $("#bookForm").dataset.saved) track("whatsapp_click", { method: "booking_form", route: S.route || "" });
+      else track("generate_lead", { method: "whatsapp_form", route: S.route || "" });
+    }
     else if (a.href.startsWith("tel:")) track("call_click", { route: S.route || "" });
     else if (a.href.includes("wa.me")) track("whatsapp_click", { route: S.route || "" });
   });
@@ -45,30 +48,78 @@
     $("#f-name").focus({ preventScroll: true });
   });
 
-  /* ---- booking form: builds a WhatsApp message the visitor sends themselves ---- */
+  /* ---- ad source: remember gclid / fbclid / utm_* from the landing URL for 90 days ---- */
+  const SRC_KEY = "amb_src";
+  try {
+    const q = new URLSearchParams(location.search), keep = {};
+    ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(k => { if (q.get(k)) keep[k] = q.get(k).slice(0, 100); });
+    if (Object.keys(keep).length) localStorage.setItem(SRC_KEY, JSON.stringify({ ...keep, at: Date.now() }));
+  } catch (e) {}
+  const adSource = () => {
+    try {
+      const o = JSON.parse(localStorage.getItem(SRC_KEY) || "null");
+      if (!o || Date.now() - o.at > 90 * 864e5) return "";
+      if (o.gclid || o.gbraid || o.wbraid) return "Google Ads" + (o.utm_campaign ? " · " + o.utm_campaign : "");
+      if (o.fbclid) return "Meta" + (o.utm_campaign ? " · " + o.utm_campaign : "");
+      return [o.utm_source, o.utm_medium, o.utm_campaign].filter(Boolean).join(" · ");
+    } catch (e) { return ""; }
+  };
+
+  /* ---- booking form: saves the request (emailed to us), then offers WhatsApp for a faster reply ---- */
   const form = $("#bookForm");
-  if (form) form.addEventListener("submit", e => {
-    e.preventDefault();
-    const v = id => $("#f-" + id).value.trim();
-    const box = $("#sendbox"), msg = $("#sendmsg"), pre = $("#sendpre"), link = $("#sendlink");
-    box.classList.add("show");
-    if (!v("name") || digits(v("mobile")).length < 10) {
-      msg.textContent = "Please add your name and a 10-digit mobile number so we can call you back.";
-      pre.style.display = link.style.display = "none";
-      (v("name") ? $("#f-mobile") : $("#f-name")).focus();
-      return;
-    }
-    const lines = ["Booking request for " + (S.name || ""), "Name: " + v("name"), "Mobile: " + v("mobile"),
-      "Trip: " + (v("from") || S.city) + " to " + (v("to") || "(to be decided)"), "Type: " + v("trip"), "Car: " + v("cab")];
-    if (v("date")) lines.push("Date: " + v("date"));
-    if (v("time")) lines.push("Pickup time: " + v("time"));
-    if (v("msg")) lines.push("Note: " + v("msg"));
-    const text = lines.join("\n");
-    msg.textContent = "Your request is ready. Press the button to open WhatsApp and send it to us.";
-    pre.textContent = text; pre.style.display = ""; link.style.display = "";
-    link.href = "https://wa.me/" + S.wa + "?text=" + encodeURIComponent(text);
-    track("booking_form_prepared", { route: S.route || "" });
-  });
+  const mobile10 = s => { let d = digits(s); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); else if (d.length === 11 && d.startsWith("0")) d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
+  if (form) {
+    const started = Date.now();
+    const dateIn = $("#f-date"), today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    if (dateIn) dateIn.min = today;
+    let busy = false;
+    /* after a request is sent, the button unlocks again only if a detail is changed (avoids double leads) */
+    form.addEventListener("input", () => { if (!form.dataset.saved) return; delete form.dataset.saved; const b = form.querySelector('button[type="submit"]'); b.disabled = false; b.textContent = "Send booking request"; });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (busy) return;
+      const v = id => ($("#f-" + id) ? $("#f-" + id).value.trim() : "");
+      const box = $("#sendbox"), msg = $("#sendmsg"), pre = $("#sendpre"), link = $("#sendlink"), btn = form.querySelector('button[type="submit"]');
+      const fail = (text, el) => { box.classList.add("show"); msg.textContent = text; pre.style.display = link.style.display = "none"; if (el) el.focus(); };
+      if (!v("name")) return fail("Please add your name.", $("#f-name"));
+      if (!mobile10(v("mobile"))) return fail("Please add a valid 10-digit mobile number so we can call you back.", $("#f-mobile"));
+      if (v("date") && v("date") < today) return fail("The travel date is in the past. Please pick today or a later date.", $("#f-date"));
+
+      const lines = ["Booking request for " + (S.name || ""), "Name: " + v("name"), "Mobile: " + v("mobile"),
+        "Trip: " + (v("from") || S.city) + " to " + (v("to") || "(to be decided)"), "Type: " + v("trip"), "Car: " + v("cab")];
+      if (v("date")) lines.push("Date: " + v("date"));
+      if (v("time")) lines.push("Pickup time: " + v("time"));
+      if (v("msg")) lines.push("Note: " + v("msg"));
+      const text = lines.join("\n");
+      link.href = "https://wa.me/" + S.wa + "?text=" + encodeURIComponent(text);
+      pre.textContent = text;
+
+      busy = true; btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
+      let saved = null;
+      try {
+        const body = { t: started, page: location.origin + location.pathname, source: adSource() };
+        ["name", "mobile", "from", "to", "date", "time", "trip", "cab", "msg", "website"].forEach(k => body[k] = v(k));
+        const r = await fetch(S.api || "/wp-json/ambica/v1/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        saved = await r.json().catch(() => null);
+        if (!r.ok || !saved || !saved.ok) saved = saved && saved.error ? { error: saved.error } : null;
+      } catch (err) { saved = null; }
+      busy = false; btn.disabled = false; btn.textContent = label;
+
+      box.classList.add("show"); link.style.display = "";
+      if (saved && saved.ok) {
+        msg.textContent = "Thank you, " + v("name") + ". We have your request and will call you shortly. For a faster reply, send it on WhatsApp too.";
+        pre.style.display = "none";
+        if (saved.id) track("generate_lead", { method: "website_form", lead_id: String(saved.id), route: S.route || "", trip_type: v("trip"), car: v("cab") });
+        form.dataset.saved = "1";
+        btn.disabled = true; btn.textContent = "Request sent";
+      } else {
+        msg.textContent = (saved && saved.error ? saved.error + " " : "We couldn't send your request just now. ") + "Please press the button to send it to us on WhatsApp.";
+        pre.style.display = "";
+        track("booking_form_prepared", { route: S.route || "" });
+      }
+      link.focus({ preventScroll: true });
+    });
+  }
 
   /* ---- rails, header, drawer ---- */
   $$("[data-rail]").forEach(b => b.addEventListener("click", () => {
