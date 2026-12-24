@@ -51,7 +51,15 @@ function amb_ad_leg() {
 }
 
 /* ---------- answer the address ourselves instead of looking for a WordPress page ---------- */
-add_filter( 'pre_handle_404', fn( $handled ) => amb_ad_leg() ? true : $handled );
+// With /%postname%/ addresses WordPress takes /cab/x/ for a media attachment, and Rank Math sends those to the home
+// page. So clear what WordPress guessed here, before the 'wp' action where other plugins look at it.
+add_filter( 'pre_handle_404', function ( $handled, $query ) {
+	if ( ! amb_ad_leg() ) {
+		return $handled;
+	}
+	$query->is_404 = $query->is_attachment = $query->is_single = $query->is_page = $query->is_singular = false;
+	return true;
+}, 10, 2 );
 
 add_action( 'template_redirect', function () {
 	if ( ! amb_ad_leg() ) {
