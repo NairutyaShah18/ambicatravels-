@@ -12,18 +12,20 @@ defined( 'ABSPATH' ) || exit;
 /** Places we serve: address part => name shown. */
 const AMB_AD_PLACES = [
 	'surat'      => 'Surat',
-	'vapi'       => 'Vapi',
-	'navsari'    => 'Navsari',
-	'mumbai'     => 'Mumbai',
-	'daman'      => 'Daman',
-	'silvassa'   => 'Silvassa',
-	'bardoli'    => 'Bardoli',
-	'ahmedabad'  => 'Ahmedabad',
-	'vadodara'   => 'Vadodara',
+	// north of Surat
 	'ankleshwar' => 'Ankleshwar',
 	'bharuch'    => 'Bharuch',
 	'dahej'      => 'Dahej',
+	'vadodara'   => 'Vadodara',
+	'ahmedabad'  => 'Ahmedabad',
 	'rajkot'     => 'Rajkot',
+	// south of Surat
+	'bardoli'    => 'Bardoli',
+	'navsari'    => 'Navsari',
+	'vapi'       => 'Vapi',
+	'daman'      => 'Daman',
+	'silvassa'   => 'Silvassa',
+	'mumbai'     => 'Mumbai',
 ];
 
 /** Cars we no longer run; never offered on ad pages, even if they are still in Settings. */
