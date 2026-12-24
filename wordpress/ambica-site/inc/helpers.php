@@ -54,7 +54,7 @@ function amb_cars() {
 		}
 		$cars[] = [ 'name' => $p[0], 'seats' => $p[1] ?? '', 'note' => $p[2] ?? '', 'key' => sanitize_title( $p[0] ) ];
 	}
-	return $cars;
+	return apply_filters( 'amb_cars', $cars );
 }
 
 /** Attachment ID of a car photo, keyed by car name slug (sedan, suv, innova-crysta, tempo-traveller). */

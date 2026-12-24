@@ -50,6 +50,15 @@
     $("#f-name").focus({ preventScroll: true });
   });
 
+  /* ad pages: "Get fare" beside a car picks that car in the form at the top */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-ad-cab]");
+    if (!b || !$("#bookForm")) return;
+    $("#f-cab").value = b.dataset.adCab;
+    $("#bookForm").scrollIntoView({ block: "center" });
+    $("#f-name").focus({ preventScroll: true });
+  });
+
   /* ---- ad source: remember gclid / fbclid / utm_* from the landing URL for 90 days ---- */
   const SRC_KEY = "amb_src";
   try {

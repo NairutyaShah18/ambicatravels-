@@ -16,13 +16,14 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'amb-site', AMB_URL . 'assets/ambica.css', [], AMB_VER . '-' . filemtime( AMB_DIR . 'assets/ambica.css' ) );
 	wp_enqueue_script( 'amb-site', AMB_URL . 'assets/ambica.js', [], AMB_VER . '-' . filemtime( AMB_DIR . 'assets/ambica.js' ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
 	$route = amb_current_route();
+	$leg   = amb_ad_leg();
 	wp_add_inline_script( 'amb-site', 'window.SITE=' . wp_json_encode( [
 		'name'  => amb_s( 'name' ),
-		'city'  => amb_s( 'city' ),
+		'city'  => $leg ? $leg['from'] : amb_s( 'city' ),
 		'wa'    => amb_digits( amb_s( 'whatsapp' ) ),
-		'route' => $route ? amb_s( 'city' ) . ' to ' . $route['to'] : '',
+		'route' => $leg ? $leg['from'] . ' to ' . $leg['to'] : ( $route ? amb_s( 'city' ) . ' to ' . $route['to'] : '' ),
 		'api'   => esc_url_raw( rest_url( 'ambica/v1/booking' ) ),
-		'popup' => max( 0, (int) amb_s( 'popup_delay' ) ),
+		'popup' => $leg ? 0 : max( 0, (int) amb_s( 'popup_delay' ) ), // ad pages already show a form at the top
 	] ) . ';', 'before' );
 
 	// Nothing on this site uses the block editor's front-end styles.
@@ -95,6 +96,7 @@ add_action( 'wp_footer', function () {
 	}
 	$city = amb_s( 'city' );
 	$l    = amb_links();
+	$leg  = amb_ad_leg();
 	?>
 <footer class="site-foot">
 	<div class="wrap">
@@ -112,8 +114,8 @@ add_action( 'wp_footer', function () {
 	<form id="qbForm" novalidate>
 		<div class="f full"><label for="qb-name">Name</label><input id="qb-name" name="name" placeholder="Your name" required autocomplete="name"></div>
 		<div class="f full"><label for="qb-mobile">Mobile number</label><input id="qb-mobile" name="mobile" type="tel" inputmode="tel" placeholder="10-digit mobile" required autocomplete="tel" maxlength="16"></div>
-		<div class="f"><label for="qb-from">Pickup</label><input id="qb-from" name="from" value="<?php echo esc_attr( $city ); ?>"></div>
-		<div class="f"><label for="qb-to">Drop</label><input id="qb-to" name="to" placeholder="Where to?" value="<?php echo esc_attr( amb_current_route()['to'] ?? '' ); ?>"></div>
+		<div class="f"><label for="qb-from">Pickup</label><input id="qb-from" name="from" value="<?php echo esc_attr( $leg['from'] ?? $city ); ?>"></div>
+		<div class="f"><label for="qb-to">Drop</label><input id="qb-to" name="to" placeholder="Where to?" value="<?php echo esc_attr( $leg['to'] ?? amb_current_route()['to'] ?? '' ); ?>"></div>
 		<div class="f"><label for="qb-date">Travel date</label><input id="qb-date" name="date" type="date"></div>
 		<div class="f"><label for="qb-cab">Car</label><select id="qb-cab" name="cab"><?php foreach ( amb_cars() as $c ) : ?><option><?php echo esc_html( $c['name'] ); ?></option><?php endforeach; ?></select></div>
 		<div class="f hp" aria-hidden="true"><label for="qb-website">Website</label><input id="qb-website" name="website" tabindex="-1" autocomplete="off"></div>
