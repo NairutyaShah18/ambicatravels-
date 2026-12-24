@@ -80,6 +80,15 @@ add_filter( 'body_class', fn( $c ) => amb_ad_leg() ? array_merge( array_diff( $c
 /* The popup's car list is on every page, so the skipped cars are taken out of the shared list here. */
 add_filter( 'amb_cars', fn( $cars ) => amb_ad_leg() ? array_values( array_filter( $cars, fn( $c ) => ! in_array( $c['key'], AMB_AD_SKIP_CARS, true ) ) ) : $cars );
 
+/** Car photo from assets/cars/<car>.webp, or '' if there is none for that car. */
+function amb_ad_car_photo( $car, $lazy = true ) {
+	$file = "assets/cars/{$car['key']}.webp";
+	if ( ! is_file( AMB_DIR . $file ) ) {
+		return '';
+	}
+	return '<img src="' . esc_url( AMB_URL . $file ) . '" alt="' . esc_attr( $lazy ? $car['name'] . ' taxi' : '' ) . '" width="760" height="480"' . ( $lazy ? ' loading="lazy"' : '' ) . '>';
+}
+
 function amb_ad_page( $leg ) {
 	$name = "{$leg['from']} to {$leg['to']}";
 	$l    = amb_links();
@@ -103,6 +112,7 @@ function amb_ad_page( $leg ) {
 					<a class="btn" href="<?php echo esc_url( $l['tel'] ); ?>"><?php echo amb_icon( 'i-call' ); // phpcs:ignore ?>Call <?php echo esc_html( amb_s( 'phone' ) ); ?></a>
 					<a class="btn wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php echo amb_icon( 'i-wa' ); // phpcs:ignore ?>WhatsApp for fare</a>
 				</div>
+				<div class="ad-fleet" aria-hidden="true"><?php foreach ( amb_cars() as $c ) { echo amb_ad_car_photo( $c, false ); } // phpcs:ignore ?></div>
 				<p class="ad-note">For passenger trips only. We don't rent out rickshaws or self-drive cars, and this is not a driver job page.</p>
 			</div>
 			<form id="bookForm" class="ad-form" novalidate>
@@ -128,12 +138,16 @@ function amb_ad_page( $leg ) {
 	<section class="ad-sec">
 		<div class="wrap">
 			<h2>Cars for <?php echo esc_html( $name ); ?></h2>
-			<div class="cabrows">
+			<div class="ad-cars">
 			<?php foreach ( amb_cars() as $c ) : ?>
-				<div class="cabrow"><?php echo amb_car_image( $c['key'], 'medium', [ 'class' => 'cab-photo', 'loading' => 'lazy' ] ) ?: amb_car_svg(); // phpcs:ignore ?><div><b><?php echo esc_html( $c['name'] ); ?></b><span><?php echo esc_html( trim( $c['seats'] . ' · ' . $c['note'], ' ·' ) ); ?></span></div>
-				<div class="act"><button class="btn ghost" type="button" data-ad-cab="<?php echo esc_attr( $c['name'] ); ?>">Get fare</button></div></div>
+				<article class="ad-car"><?php echo amb_ad_car_photo( $c ) ?: amb_car_svg(); // phpcs:ignore ?>
+					<h3><?php echo esc_html( $c['name'] ); ?></h3>
+					<p><?php echo esc_html( trim( $c['seats'] . ' · ' . $c['note'], ' ·' ) ); ?></p>
+					<button class="btn ghost" type="button" data-ad-cab="<?php echo esc_attr( $c['name'] ); ?>">Get fare</button>
+				</article>
 			<?php endforeach; ?>
 			</div>
+			<p class="ad-small">Photos show the car model. The colour and exact car may be different.</p>
 			<p class="ad-back">Coming the other way? See <a href="<?php echo esc_url( $leg['back'] ); ?>"><?php echo esc_html( "{$leg['to']} to {$leg['from']} taxi" ); ?></a>.</p>
 		</div>
 	</section>
