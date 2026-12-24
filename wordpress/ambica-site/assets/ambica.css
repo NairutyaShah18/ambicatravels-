@@ -328,3 +328,33 @@ body.amb :focus-visible{outline:3px solid var(--amb-marigold);outline-offset:3px
   .amb .ticker-in{animation:none}
   .amb .quick{transform:none}
 }
+
+/* ---------- landing pages for ads (/cab/<from>-to-<to>/) ---------- */
+.amb .ad-hero{background:var(--amb-ink);color:#fff;padding:120px 0 64px}
+.amb .ad-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.amb .ad-hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
+.amb .ad-hero h1 em{color:var(--amb-marigold);font-style:italic;font-weight:500}
+.amb .ad-lead{font-size:18px;color:rgba(255,255,255,.86);max-width:46ch;margin:18px 0 26px}
+.amb .ad-note{font-size:14px;color:rgba(255,255,255,.72);max-width:52ch;margin-top:22px}
+.amb .ad-form{background:#fff;color:var(--amb-text);border-radius:var(--amb-r-lg);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;scroll-margin-top:90px}
+.amb .ad-form h2{grid-column:1/-1;font-size:26px}
+.amb .ad-form .f{min-width:0}
+.amb-ad-page .qb-open{display:none} /* the form is already at the top */
+.amb .ad-sec{padding:64px 0 84px}
+.amb .ad-sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:26px}
+.amb .ad-fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin-top:26px}
+.amb .ad-fleet img{display:block;width:100%;height:auto}
+.amb .ad-cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.amb .ad-car{background:var(--amb-tint);border:1px solid var(--amb-tint-line);border-radius:var(--amb-r-md);padding:20px;text-align:center}
+.amb .ad-car img{display:block;width:100%;height:auto;margin-bottom:12px}
+.amb .ad-car h3{font-size:24px}
+.amb .ad-car p{font-size:14.5px;color:var(--amb-muted);margin:6px 0 16px}
+.amb .ad-small{font-size:13px;color:var(--amb-muted);margin-top:14px}
+.amb .ad-back{margin-top:26px}
+.amb .ad-back a{color:var(--amb-saffron-deep);font-weight:500}
+@media (max-width:860px){
+  .amb .ad-hero{padding:100px 0 44px}
+  .amb .ad-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .amb .ad-cars{grid-template-columns:minmax(0,1fr)}
+  .amb #bookForm.ad-form{padding:20px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}

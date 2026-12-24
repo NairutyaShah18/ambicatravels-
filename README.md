@@ -53,3 +53,9 @@ Point DNS `A` records for `ambicatravels.in` and `www` at the server IP first so
 - Check route distances and times in `site.config.json`; they are approximate.
 - Add the site to Google Search Console and submit `https://ambicatravels.in/sitemap.xml`.
 - Create a Google Business Profile with the same name, address and phone as the site.
+
+## Ad landing pages (WordPress)
+
+`/cab/<from>-to-<to>/`, e.g. `/cab/mumbai-to-surat/`, works for every pair of places in `AMB_AD_PLACES`
+(`wordpress/ambica-site/inc/adpages.php`), in both directions. Add a place there and its pages exist straight away.
+They are `noindex` and are meant for Google Ads only.
