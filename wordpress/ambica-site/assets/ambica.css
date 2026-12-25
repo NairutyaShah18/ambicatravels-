@@ -335,6 +335,8 @@ body.amb :focus-visible{outline:3px solid var(--amb-marigold);outline-offset:3px
 .amb .ad-hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
 .amb .ad-hero h1 em{color:var(--amb-marigold);font-style:italic;font-weight:500}
 .amb .ad-lead{font-size:18px;color:rgba(255,255,255,.86);max-width:46ch;margin:18px 0 26px}
+.amb .ad-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 26px;padding:0}
+.amb .ad-facts li{font-size:14.5px;line-height:1.3;padding:7px 13px;border:1px solid rgba(255,255,255,.28);border-radius:99px}
 .amb .ad-note{font-size:14px;color:rgba(255,255,255,.72);max-width:52ch;margin-top:22px}
 .amb .ad-form{background:#fff;color:var(--amb-text);border-radius:var(--amb-r-lg);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;scroll-margin-top:90px}
 .amb .ad-form h2{grid-column:1/-1;font-size:26px}
@@ -349,6 +351,12 @@ body.amb :focus-visible{outline:3px solid var(--amb-marigold);outline-offset:3px
 .amb .ad-car img{display:block;width:100%;height:auto;margin-bottom:12px}
 .amb .ad-car h3{font-size:24px}
 .amb .ad-car p{font-size:14.5px;color:var(--amb-muted);margin:6px 0 16px}
+.amb .ad-car .btn{width:100%;justify-content:center}
+.amb .ad-car .btn+.btn{margin-top:10px}
+.amb .ad-faq{max-width:760px;margin-top:56px}
+.amb .ad-faq details{border-bottom:1px solid var(--amb-tint-line)}
+.amb .ad-faq summary{padding:16px 0;font-weight:500;color:var(--amb-ink);cursor:pointer}
+.amb .ad-faq p{margin:0 0 18px;color:var(--amb-muted)}
 .amb .ad-small{font-size:13px;color:var(--amb-muted);margin-top:14px}
 .amb .ad-back{margin-top:26px}
 .amb .ad-back a{color:var(--amb-saffron-deep);font-weight:500}
