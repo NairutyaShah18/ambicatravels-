@@ -1334,70 +1334,6 @@
           "elements": []
          }
         ]
-       },
-       {
-        "id": "930bed4",
-        "elType": "container",
-        "isInner": true,
-        "settings": {
-         "content_width": "full",
-         "flex_direction": "column",
-         "css_classes": "amb-fleet",
-         "animation": "fadeInUp",
-         "animation_delay": 300
-        },
-        "elements": [
-         {
-          "id": "acbd029",
-          "elType": "widget",
-          "widgetType": "image",
-          "isInner": false,
-          "settings": {
-           "image": {
-            "url": "{{img:tempo-traveller}}",
-            "id": "{{imgid:tempo-traveller}}",
-            "alt": "Tempo Traveller taxi (One vehicle for the whole group)",
-            "source": "library"
-           },
-           "image_size": "medium_large",
-           "_css_classes": "amb-photo"
-          },
-          "elements": []
-         },
-         {
-          "id": "9b9fd2b",
-          "elType": "widget",
-          "widgetType": "heading",
-          "isInner": false,
-          "settings": {
-           "title": "Tempo Traveller",
-           "header_size": "h3"
-          },
-          "elements": []
-         },
-         {
-          "id": "822db5b",
-          "elType": "widget",
-          "widgetType": "text-editor",
-          "isInner": false,
-          "settings": {
-           "editor": "<p>12 to 17 passengers<br>One vehicle for the whole group</p>"
-          },
-          "elements": []
-         },
-         {
-          "id": "e28a660",
-          "elType": "widget",
-          "widgetType": "heading",
-          "isInner": false,
-          "settings": {
-           "title": "Groups and weddings",
-           "header_size": "div",
-           "_css_classes": "amb-tag"
-          },
-          "elements": []
-         }
-        ]
        }
       ]
      },
@@ -1407,7 +1343,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Car photos from Wikimedia Commons: Dzire by Biswarup Ganguly (CC BY 3.0), Ertiga by Ya Lah Media (CC BY-SA 4.0), Innova Crysta by Premnath Kudva (CC BY-SA 4.0), Force Traveller by OnkelFordTaunus (CC BY-SA 3.0). Photos show the model, not our own vehicles.</p>",
+       "editor": "<p>Car photos from Wikimedia Commons: Dzire by Biswarup Ganguly (CC BY 3.0), Ertiga by Ya Lah Media (CC BY-SA 4.0), Innova Crysta by Premnath Kudva (CC BY-SA 4.0). Photos show the model, not our own vehicles.</p>",
        "_css_classes": "amb-credits"
       },
       "elements": []
@@ -1735,7 +1671,7 @@
   },
   "seo": {
    "title": "Surat to Mumbai Airport Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Mumbai Airport taxi with Ambica Travels. About 270 km, 4.5 to 5.5 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Mumbai Airport taxi with Ambica Travels. About 270 km, 4.5 to 5.5 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to mumbai airport taxi"
   },
   "elementor": [
@@ -1946,7 +1882,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Mumbai Airport on any day of the week, one way or as a round trip. The drive is about 270 km and usually takes 4.5 to 5.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Mumbai Airport on any day of the week, one way or as a round trip. The drive is about 270 km and usually takes 4.5 to 5.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -2086,7 +2022,7 @@
         {
          "_id": "229141f",
          "tab_title": "Which cars can I choose for Surat to Mumbai Airport?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "e05b8f1",
@@ -2172,7 +2108,7 @@
   },
   "seo": {
    "title": "Surat to Ahmedabad Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Ahmedabad taxi with Ambica Travels. About 265 km, 4 to 5 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Ahmedabad taxi with Ambica Travels. About 265 km, 4 to 5 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to ahmedabad taxi"
   },
   "elementor": [
@@ -2383,7 +2319,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Ahmedabad on any day of the week, one way or as a round trip. The drive is about 265 km and usually takes 4 to 5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Ahmedabad on any day of the week, one way or as a round trip. The drive is about 265 km and usually takes 4 to 5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -2523,7 +2459,7 @@
         {
          "_id": "4dcd095",
          "tab_title": "Which cars can I choose for Surat to Ahmedabad?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "cdfef9b",
@@ -2609,7 +2545,7 @@
   },
   "seo": {
    "title": "Surat to Vadodara Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Vadodara taxi with Ambica Travels. About 150 km, 2.5 to 3 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Vadodara taxi with Ambica Travels. About 150 km, 2.5 to 3 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to vadodara taxi"
   },
   "elementor": [
@@ -2820,7 +2756,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Vadodara on any day of the week, one way or as a round trip. The drive is about 150 km and usually takes 2.5 to 3 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Vadodara on any day of the week, one way or as a round trip. The drive is about 150 km and usually takes 2.5 to 3 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -2960,7 +2896,7 @@
         {
          "_id": "3a6f7b3",
          "tab_title": "Which cars can I choose for Surat to Vadodara?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "0438d38",
@@ -3046,7 +2982,7 @@
   },
   "seo": {
    "title": "Surat to Statue of Unity Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Statue of Unity taxi with Ambica Travels. About 150 km, 3 to 3.5 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Statue of Unity taxi with Ambica Travels. About 150 km, 3 to 3.5 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to statue of unity taxi"
   },
   "elementor": [
@@ -3257,7 +3193,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Statue of Unity on any day of the week, one way or as a round trip. The drive is about 150 km and usually takes 3 to 3.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Statue of Unity on any day of the week, one way or as a round trip. The drive is about 150 km and usually takes 3 to 3.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -3397,7 +3333,7 @@
         {
          "_id": "b0fc3dd",
          "tab_title": "Which cars can I choose for Surat to Statue of Unity?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "c9ce1da",
@@ -3483,7 +3419,7 @@
   },
   "seo": {
    "title": "Surat to Saputara Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Saputara taxi with Ambica Travels. About 165 km, 3.5 to 4 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Saputara taxi with Ambica Travels. About 165 km, 3.5 to 4 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to saputara taxi"
   },
   "elementor": [
@@ -3694,7 +3630,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Saputara on any day of the week, one way or as a round trip. The drive is about 165 km and usually takes 3.5 to 4 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Saputara on any day of the week, one way or as a round trip. The drive is about 165 km and usually takes 3.5 to 4 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -3834,7 +3770,7 @@
         {
          "_id": "4931349",
          "tab_title": "Which cars can I choose for Surat to Saputara?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "2f16557",
@@ -3920,7 +3856,7 @@
   },
   "seo": {
    "title": "Surat to Daman Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Daman taxi with Ambica Travels. About 120 km, 2 to 2.5 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Daman taxi with Ambica Travels. About 120 km, 2 to 2.5 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to daman taxi"
   },
   "elementor": [
@@ -4131,7 +4067,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Daman on any day of the week, one way or as a round trip. The drive is about 120 km and usually takes 2 to 2.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Daman on any day of the week, one way or as a round trip. The drive is about 120 km and usually takes 2 to 2.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -4271,7 +4207,7 @@
         {
          "_id": "88620dd",
          "tab_title": "Which cars can I choose for Surat to Daman?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "9342d82",
@@ -4357,7 +4293,7 @@
   },
   "seo": {
    "title": "Surat to Nashik Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Nashik taxi with Ambica Travels. About 235 km, 5 to 6 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Nashik taxi with Ambica Travels. About 235 km, 5 to 6 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to nashik taxi"
   },
   "elementor": [
@@ -4568,7 +4504,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Nashik on any day of the week, one way or as a round trip. The drive is about 235 km and usually takes 5 to 6 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Nashik on any day of the week, one way or as a round trip. The drive is about 235 km and usually takes 5 to 6 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -4708,7 +4644,7 @@
         {
          "_id": "28bfbe8",
          "tab_title": "Which cars can I choose for Surat to Nashik?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "6aad4d7",
@@ -4794,7 +4730,7 @@
   },
   "seo": {
    "title": "Surat to Rajkot Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Rajkot taxi with Ambica Travels. About 450 km, 8 to 9 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Rajkot taxi with Ambica Travels. About 450 km, 8 to 9 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to rajkot taxi"
   },
   "elementor": [
@@ -5005,7 +4941,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Rajkot on any day of the week, one way or as a round trip. The drive is about 450 km and usually takes 8 to 9 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Rajkot on any day of the week, one way or as a round trip. The drive is about 450 km and usually takes 8 to 9 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -5145,7 +5081,7 @@
         {
          "_id": "a323e8f",
          "tab_title": "Which cars can I choose for Surat to Rajkot?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "3eb7d4c",
@@ -5231,7 +5167,7 @@
   },
   "seo": {
    "title": "Surat to Vapi Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Vapi taxi with Ambica Travels. About 110 km, 2 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Vapi taxi with Ambica Travels. About 110 km, 2 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to vapi taxi"
   },
   "elementor": [
@@ -5442,7 +5378,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Vapi on any day of the week, one way or as a round trip. The drive is about 110 km and usually takes 2 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Vapi on any day of the week, one way or as a round trip. The drive is about 110 km and usually takes 2 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -5582,7 +5518,7 @@
         {
          "_id": "d4f36be",
          "tab_title": "Which cars can I choose for Surat to Vapi?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "b42d2c8",
@@ -5668,7 +5604,7 @@
   },
   "seo": {
    "title": "Surat to Bharuch Taxi | One Way & Round Trip Cab | Ambica Travels",
-   "description": "Book a Surat to Bharuch taxi with Ambica Travels. About 70 km, 1.5 hours. Sedan, SUV, Innova Crysta, Tempo Traveller. One way or round trip. Call or WhatsApp for the fare.",
+   "description": "Book a Surat to Bharuch taxi with Ambica Travels. About 70 km, 1.5 hours. Sedan, SUV, Innova Crysta. One way or round trip. Call or WhatsApp for the fare.",
    "focus": "surat to bharuch taxi"
   },
   "elementor": [
@@ -5879,7 +5815,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>Ambica Travels runs taxis from Surat to Bharuch on any day of the week, one way or as a round trip. The drive is about 70 km and usually takes 1.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
+       "editor": "<p>Ambica Travels runs taxis from Surat to Bharuch on any day of the week, one way or as a round trip. The drive is about 70 km and usually takes 1.5 hours, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in Surat and confirm the full fare before you travel.</p>",
        "_css_classes": "amb-prose"
       },
       "elements": []
@@ -6019,7 +5955,7 @@
         {
          "_id": "66b45d9",
          "tab_title": "Which cars can I choose for Surat to Bharuch?",
-         "tab_content": "<p>You can pick from Sedan, SUV, Innova Crysta or Tempo Traveller, depending on how many people are travelling and how much luggage you have.</p>"
+         "tab_content": "<p>You can pick from Sedan, SUV or Innova Crysta, depending on how many people are travelling and how much luggage you have.</p>"
         },
         {
          "_id": "7f091a4",

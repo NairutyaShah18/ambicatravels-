@@ -124,7 +124,7 @@ const routePage = r => {
     section("amb-sec", [title("Cars", `Cars for ${esc(name)}`, "Pick a car and we will send you the fare for your date."), sc("[ambica_route_cars]")]),
     section("amb-sec amb-about", [
       title("About this trip", `${esc(name)} by taxi`),
-      text(`<p>${NAME} runs taxis from ${CITY} to ${esc(r.to)} on any day of the week, one way or as a round trip. The drive is about ${r.km} km and usually takes ${esc(r.hours)}, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, an SUV or Innova Crysta for families and extra luggage, or a Tempo Traveller for larger groups. We pick you up from your address in ${CITY} and confirm the full fare before you travel.</p>`, "amb-prose"),
+      text(`<p>${NAME} runs taxis from ${CITY} to ${esc(r.to)} on any day of the week, one way or as a round trip. The drive is about ${r.km} km and usually takes ${esc(r.hours)}, depending on traffic and the stops you want to make.</p><p>Choose a Sedan for up to 4 people, or an SUV or Innova Crysta for families and extra luggage. We pick you up from your address in ${CITY} and confirm the full fare before you travel.</p>`, "amb-prose"),
     ]),
     section("amb-sec amb-book", [title("Book", `Book your ${esc(name)} cab`, "Fill in your trip and send it to us on WhatsApp. We reply with the fare and confirm your car."), sc("[ambica_booking]")], { _element_id: "book" }),
     section("amb-sec", [title("Questions", `${esc(name)}: common questions`), toggle(faqs)]),

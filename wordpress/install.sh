@@ -155,7 +155,7 @@ $WP option update updraft_retain_db 14
 
 say "Images, site icon and pages"
 IMG_JSON="{"
-for f in sedan suv innova-crysta tempo-traveller; do
+for f in sedan suv innova-crysta; do
   src="$REPO_DIR/local-static/cars/$f.jpg"
   [ -f "$src" ] || continue
   existing=$(sudo -u "$WP_USER" -H -- /usr/local/bin/wp --path="$DOC" eval 'echo (int) ( get_option( "ambica_car_images", [] )["'"$f"'"] ?? 0 );' 2>/dev/null | tail -1 || true)

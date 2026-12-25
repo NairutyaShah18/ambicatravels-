@@ -44,9 +44,6 @@ const AMB_AD_KM = [
 	'silvassa'   => [ 'mumbai' => 165 ],
 ];
 
-/** Cars we no longer run; never offered on ad pages, even if they are still in Settings. */
-const AMB_AD_SKIP_CARS = [ 'tempo-traveller' ];
-
 /** [ 'from' => 'Mumbai', 'to' => 'Surat', 'km' => 275, 'back' => url of the return trip ] on an ad page, otherwise null. */
 function amb_ad_leg() {
 	static $leg = false;
@@ -101,9 +98,6 @@ add_filter( 'rank_math/frontend/canonical', fn( $u ) => amb_ad_leg() ? '' : $u )
 add_filter( 'rank_math/frontend/robots', fn( $r ) => amb_ad_leg() ? [ 'index' => 'noindex', 'follow' => 'follow' ] : $r );
 add_filter( 'wp_robots', fn( $r ) => amb_ad_leg() ? [ 'noindex' => true, 'follow' => true ] : $r );
 add_filter( 'body_class', fn( $c ) => amb_ad_leg() ? array_merge( array_diff( $c, [ 'error404' ] ), [ 'amb-ad-page' ] ) : $c );
-
-/* The popup's car list is on every page, so the skipped cars are taken out of the shared list here. */
-add_filter( 'amb_cars', fn( $cars ) => amb_ad_leg() ? array_values( array_filter( $cars, fn( $c ) => ! in_array( $c['key'], AMB_AD_SKIP_CARS, true ) ) ) : $cars );
 
 /** WhatsApp link with the route, and the car if one is given, already typed in. */
 function amb_ad_wa( $leg, $car = '' ) {
