@@ -14,7 +14,7 @@ function amb_defaults() {
 		'hours_text'    => 'Early-morning airport drop or a late-night return, tell us the time and a car will be there.',
 		'trips'         => "One way\nRound trip\nAirport transfer\nLocal (hourly)\nWedding / event",
 		'popup_delay'   => '25',
-		'cars'          => "Sedan | 4 passengers | Dzire, Etios and similar\nSUV | 6 passengers | Ertiga and similar\nInnova Crysta | 6 to 7 passengers | The long-distance favourite\nTempo Traveller | 12 to 17 passengers | One vehicle for the whole group",
+		'cars'          => "Sedan | 4 passengers | Dzire, Etios and similar\nSUV | 6 passengers | Ertiga and similar\nInnova Crysta | 6 to 7 passengers | The long-distance favourite",
 	];
 }
 
@@ -57,7 +57,7 @@ function amb_cars() {
 	return apply_filters( 'amb_cars', $cars );
 }
 
-/** Attachment ID of a car photo, keyed by car name slug (sedan, suv, innova-crysta, tempo-traveller). */
+/** Attachment ID of a car photo, keyed by car name slug (sedan, suv, innova-crysta). */
 function amb_car_image( $key, $size = 'medium_large', $attr = [] ) {
 	$ids = get_option( 'ambica_car_images', [] );
 	return ! empty( $ids[ $key ] ) ? wp_get_attachment_image( (int) $ids[ $key ], $size, false, $attr ) : '';
