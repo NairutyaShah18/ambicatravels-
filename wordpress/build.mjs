@@ -108,7 +108,7 @@ const routePage = r => {
   const carNames = cars.map(c => c.name);
   const faqs = [
     [`How far is ${r.to} from ${CITY} by road?`, `${r.to} is about ${r.km} km from ${CITY} by road. The drive usually takes ${r.hours}, depending on traffic and the stops you want to make.`],
-    [`Can I book a one-way taxi from ${CITY} to ${r.to}?`, `Yes. With a one-way booking you pay for the drop only. If you are coming back, a round trip keeps the same car and driver with you.`],
+    [`Can I book a one-way taxi from ${CITY} to ${r.to}?`, `Yes. Call or WhatsApp us for the one-way fare. If you are coming back, a round trip keeps the same car and driver with you.`],
     [`Which cars can I choose for ${name}?`, `You can pick from ${carNames.slice(0, -1).join(", ")} or ${carNames.at(-1)}, depending on how many people are travelling and how much luggage you have.`],
     [`How do I get the fare for ${name}?`, `Send us your travel date, pickup time and car choice on WhatsApp or call ${cfg.phone}. We confirm the full fare before the trip, and tell you up front what is included.`],
   ];
