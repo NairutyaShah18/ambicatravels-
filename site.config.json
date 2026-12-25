@@ -41,7 +41,7 @@
   ],
 
   "services": [
-    { "icon": "i-arrow", "name": "One-Way Taxi", "trip": "One way", "text": "Pay for the drop only. A good fit when you are flying back, staying on, or simply do not need the car to wait." },
+    { "icon": "i-arrow", "name": "One-Way Taxi", "trip": "One way", "text": "One way or round trip, call us for the fare. One way is a good fit when you are flying back, staying on, or simply do not need the car to wait." },
     { "icon": "i-loop", "name": "Round Trip", "trip": "Round trip", "text": "Keep the same car and driver for the whole journey, with halts and sightseeing stops along the way." },
     { "icon": "i-road", "name": "Outstation Taxi", "trip": "One way", "text": "Long highway runs across Gujarat and into Maharashtra, for family visits, pilgrimages and weekend breaks." },
     { "icon": "i-plane", "name": "Airport Transfer", "trip": "Airport transfer", "text": "Pickups and drops for Surat, Mumbai and Ahmedabad airports, timed to your flight so you are never rushing." },
