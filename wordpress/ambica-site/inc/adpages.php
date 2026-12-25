@@ -28,10 +28,26 @@ const AMB_AD_PLACES = [
 	'mumbai'     => 'Mumbai',
 ];
 
+/** Road distance in km between two places, rounded to 5; each pair is listed once, in the order above. */
+const AMB_AD_KM = [
+	'surat'      => [ 'ankleshwar' => 65, 'bharuch' => 70, 'dahej' => 110, 'vadodara' => 150, 'ahmedabad' => 265, 'rajkot' => 450, 'bardoli' => 35, 'navsari' => 35, 'vapi' => 110, 'daman' => 120, 'silvassa' => 125, 'mumbai' => 275 ],
+	'ankleshwar' => [ 'bharuch' => 15, 'dahej' => 60, 'vadodara' => 85, 'ahmedabad' => 200, 'rajkot' => 365, 'bardoli' => 70, 'navsari' => 80, 'vapi' => 155, 'daman' => 160, 'silvassa' => 170, 'mumbai' => 320 ],
+	'bharuch'    => [ 'dahej' => 45, 'vadodara' => 80, 'ahmedabad' => 190, 'rajkot' => 355, 'bardoli' => 85, 'navsari' => 90, 'vapi' => 170, 'daman' => 175, 'silvassa' => 185, 'mumbai' => 335 ],
+	'dahej'      => [ 'vadodara' => 105, 'ahmedabad' => 210, 'rajkot' => 370, 'bardoli' => 115, 'navsari' => 125, 'vapi' => 200, 'daman' => 200, 'silvassa' => 215, 'mumbai' => 365 ],
+	'vadodara'   => [ 'ahmedabad' => 115, 'rajkot' => 280, 'bardoli' => 155, 'navsari' => 165, 'vapi' => 240, 'daman' => 240, 'silvassa' => 255, 'mumbai' => 405 ],
+	'ahmedabad'  => [ 'rajkot' => 215, 'bardoli' => 260, 'navsari' => 270, 'vapi' => 340, 'daman' => 345, 'silvassa' => 360, 'mumbai' => 505 ],
+	'rajkot'     => [ 'bardoli' => 430, 'navsari' => 440, 'vapi' => 510, 'daman' => 515, 'silvassa' => 525, 'mumbai' => 675 ],
+	'bardoli'    => [ 'navsari' => 35, 'vapi' => 110, 'daman' => 110, 'silvassa' => 125, 'mumbai' => 270 ],
+	'navsari'    => [ 'vapi' => 80, 'daman' => 80, 'silvassa' => 95, 'mumbai' => 245 ],
+	'vapi'       => [ 'daman' => 10, 'silvassa' => 20, 'mumbai' => 170 ],
+	'daman'      => [ 'silvassa' => 25, 'mumbai' => 175 ],
+	'silvassa'   => [ 'mumbai' => 165 ],
+];
+
 /** Cars we no longer run; never offered on ad pages, even if they are still in Settings. */
 const AMB_AD_SKIP_CARS = [ 'tempo-traveller' ];
 
-/** [ 'from' => 'Mumbai', 'to' => 'Surat', 'back' => url of the return trip ] on an ad page, otherwise null. */
+/** [ 'from' => 'Mumbai', 'to' => 'Surat', 'km' => 275, 'back' => url of the return trip ] on an ad page, otherwise null. */
 function amb_ad_leg() {
 	static $leg = false;
 	if ( false !== $leg ) {
@@ -44,6 +60,7 @@ function amb_ad_leg() {
 		$leg = [
 			'from' => AMB_AD_PLACES[ $m[1] ],
 			'to'   => AMB_AD_PLACES[ $m[2] ],
+			'km'   => AMB_AD_KM[ $m[1] ][ $m[2] ] ?? AMB_AD_KM[ $m[2] ][ $m[1] ],
 			'back' => home_url( "/cab/{$m[2]}-to-{$m[1]}/" ),
 		];
 	}
@@ -88,6 +105,24 @@ add_filter( 'body_class', fn( $c ) => amb_ad_leg() ? array_merge( array_diff( $c
 /* The popup's car list is on every page, so the skipped cars are taken out of the shared list here. */
 add_filter( 'amb_cars', fn( $cars ) => amb_ad_leg() ? array_values( array_filter( $cars, fn( $c ) => ! in_array( $c['key'], AMB_AD_SKIP_CARS, true ) ) ) : $cars );
 
+/** WhatsApp link with the route, and the car if one is given, already typed in. */
+function amb_ad_wa( $leg, $car = '' ) {
+	$cab = $car ? "a taxi ($car)" : 'a taxi';
+	return amb_wa_text_link( "Hi, I need $cab from {$leg['from']} to {$leg['to']}. Please share the fare. My travel date and number of passengers: " );
+}
+
+/** Questions and answers shown under the cars. */
+function amb_ad_faq( $leg ) {
+	$cars = implode( ', ', array_map( fn( $c ) => "{$c['name']} for {$c['seats']}", amb_cars() ) );
+	return [
+		"What is the {$leg['from']} to {$leg['to']} taxi fare?" => 'It depends on the car, the date and whether you need one way or a round trip. Send us these on WhatsApp or by phone. We tell you the full fare first, with tolls and any extras spelled out.',
+		"How far is {$leg['to']} from {$leg['from']}?"          => "About {$leg['km']} km by road. The exact distance depends on your pickup and drop points.",
+		'Which car should I choose?'                            => "$cars.",
+		'Can I book a round trip?'                              => 'Yes. The same car and driver stay with you for the whole journey.',
+		'Will you pick me up from home?'                        => 'Yes, we pick you up from your door and drop you at your address. Pickups are possible at any hour.',
+	];
+}
+
 /** Car photo from assets/cars/<car>.webp, or '' if there is none for that car. */
 function amb_ad_car_photo( $car, $lazy = true ) {
 	$file = "assets/cars/{$car['key']}.webp";
@@ -100,7 +135,7 @@ function amb_ad_car_photo( $car, $lazy = true ) {
 function amb_ad_page( $leg ) {
 	$name = "{$leg['from']} to {$leg['to']}";
 	$l    = amb_links();
-	$wa   = amb_wa_text_link( "Hi, I need a taxi from {$leg['from']} to {$leg['to']}. Please share the fare. My travel date and number of passengers: " );
+	$wa   = amb_ad_wa( $leg );
 	?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -116,6 +151,12 @@ function amb_ad_page( $leg ) {
 			<div class="ad-copy">
 				<h1><?php echo esc_html( $leg['from'] ); ?> to <em><?php echo esc_html( $leg['to'] ); ?></em> taxi</h1>
 				<p class="ad-lead">A clean car with a driver, one way or round trip. We confirm the full fare before you travel.</p>
+				<ul class="ad-facts">
+					<li>About <?php echo (int) $leg['km']; ?> km by road</li>
+					<li>Door-to-door pickup</li>
+					<li>Open 24 hours</li>
+					<li>Experienced drivers</li>
+				</ul>
 				<div class="hero-cta">
 					<a class="btn" href="<?php echo esc_url( $l['tel'] ); ?>"><?php echo amb_icon( 'i-call' ); // phpcs:ignore ?>Call <?php echo esc_html( amb_s( 'phone' ) ); ?></a>
 					<a class="btn wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php echo amb_icon( 'i-wa' ); // phpcs:ignore ?>WhatsApp for fare</a>
@@ -151,11 +192,18 @@ function amb_ad_page( $leg ) {
 				<article class="ad-car"><?php echo amb_ad_car_photo( $c ) ?: amb_car_svg(); // phpcs:ignore ?>
 					<h3><?php echo esc_html( $c['name'] ); ?></h3>
 					<p><?php echo esc_html( trim( $c['seats'] . ' · ' . $c['note'], ' ·' ) ); ?></p>
-					<button class="btn ghost" type="button" data-ad-cab="<?php echo esc_attr( $c['name'] ); ?>">Get fare</button>
+					<a class="btn wa" href="<?php echo esc_url( amb_ad_wa( $leg, $c['name'] ) ); ?>" target="_blank" rel="noopener"><?php echo amb_icon( 'i-wa' ); // phpcs:ignore ?>WhatsApp for fare</a>
+					<button class="btn ghost" type="button" data-ad-cab="<?php echo esc_attr( $c['name'] ); ?>">Use the form</button>
 				</article>
 			<?php endforeach; ?>
 			</div>
 			<p class="ad-small">Photos show the car model. The colour and exact car may be different.</p>
+			<div class="ad-faq">
+				<h2>Common questions</h2>
+				<?php foreach ( amb_ad_faq( $leg ) as $q => $a ) : ?>
+				<details><summary><?php echo esc_html( $q ); ?></summary><p><?php echo esc_html( $a ); ?></p></details>
+				<?php endforeach; ?>
+			</div>
 			<p class="ad-back">Coming the other way? See <a href="<?php echo esc_url( $leg['back'] ); ?>"><?php echo esc_html( "{$leg['to']} to {$leg['from']} taxi" ); ?></a>.</p>
 		</div>
 	</section>
