@@ -7,6 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * "Booking request" (wp-admin → Booking requests, admins only) and emailed to the business email
  * from Settings → Ambica Travels. Email goes through wp_mail, so WP Mail SMTP must be set up for
  * it to arrive reliably; the saved list is the safety net if an email is lost.
+ * If switched on, a WhatsApp alert goes out too (whatsapp.php).
  */
 
 const AMB_LEAD_FIELDS = [
@@ -68,6 +69,11 @@ function amb_clean_mobile( $raw ) {
 	return preg_match( '/^[6-9]\d{9}$/', $d ) ? $d : '';
 }
 
+/** "Surat to Mumbai" for a request. */
+function amb_lead_route( $data ) {
+	return trim( ( $data['from'] ?: amb_s( 'city' ) ) . ' to ' . ( $data['to'] ?: '(not given)' ) );
+}
+
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'ambica/v1', '/booking', [
 		'methods'             => 'POST',
@@ -113,7 +119,7 @@ function amb_save_booking( WP_REST_Request $req ) {
 		'page'   => esc_url_raw( mb_substr( (string) ( $p['page'] ?? '' ), 0, 300 ) ),
 		'source' => $get( 'source', 300 ),
 	];
-	$route = trim( ( $data['from'] ?: amb_s( 'city' ) ) . ' to ' . ( $data['to'] ?: '(not given)' ) );
+	$route = amb_lead_route( $data );
 
 	$id = wp_insert_post( [
 		'post_type'   => 'amb_lead',
@@ -128,6 +134,9 @@ function amb_save_booking( WP_REST_Request $req ) {
 	}
 	update_post_meta( $id, '_amb_name', $name );
 	set_transient( $ip_key, $count + 1, HOUR_IN_SECONDS );
+
+	// Before the email, so a slow or failing mail server can't hold the alert back.
+	amb_wa_alert( $id );
 
 	$sent = amb_email_booking( $id, $name, $route, $data );
 	update_post_meta( $id, '_amb_emailed', $sent ? 'yes' : 'failed' );
@@ -156,7 +165,7 @@ function amb_email_booking( $id, $name, $route, $data ) {
 
 /* ---- wp-admin list and detail view ---- */
 add_filter( 'manage_amb_lead_posts_columns', function () {
-	return [ 'cb' => '<input type="checkbox">', 'title' => 'Request', 'mobile' => 'Mobile', 'when' => 'Travel date', 'cab' => 'Car', 'source' => 'Source', 'emailed' => 'Email', 'date' => 'Received' ];
+	return [ 'cb' => '<input type="checkbox">', 'title' => 'Request', 'mobile' => 'Mobile', 'when' => 'Travel date', 'cab' => 'Car', 'source' => 'Source', 'emailed' => 'Email', 'whatsapp' => 'WhatsApp', 'date' => 'Received' ];
 } );
 add_action( 'manage_amb_lead_posts_custom_column', function ( $col, $id ) {
 	$m = fn( $k ) => (string) get_post_meta( $id, '_amb_' . $k, true );
@@ -176,6 +185,10 @@ add_action( 'manage_amb_lead_posts_custom_column', function ( $col, $id ) {
 		case 'emailed':
 			echo 'failed' === $m( 'emailed' ) ? '<span style="color:#b32d2e">Not sent</span>' : 'Sent';
 			break;
+		case 'whatsapp':
+			$w = $m( 'whatsapp' );
+			echo 'yes' === $w ? 'Sent' : ( '' === $w ? '–' : '<span style="color:#b32d2e" title="' . esc_attr( $w ) . '">Not sent</span>' );
+			break;
 	}
 }, 10, 2 );
 
@@ -186,6 +199,10 @@ add_action( 'add_meta_boxes_amb_lead', function () {
 		foreach ( AMB_LEAD_FIELDS as $k => $label ) {
 			$v = (string) get_post_meta( $post->ID, '_amb_' . $k, true );
 			echo '<tr><th style="width:160px">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( $v ) ) . '</td></tr>';
+		}
+		$w = (string) get_post_meta( $post->ID, '_amb_whatsapp', true );
+		if ( '' !== $w ) {
+			echo '<tr><th>WhatsApp alert</th><td>' . esc_html( 'yes' === $w ? 'Sent' : 'Not sent: ' . $w ) . '</td></tr>';
 		}
 		echo '<tr><th>Received</th><td>' . esc_html( get_the_date( 'j M Y, g:i a', $post ) ) . '</td></tr>';
 		echo '</tbody></table>';
